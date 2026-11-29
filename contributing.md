@@ -45,7 +45,7 @@ When the choice is unclear, use these rules:
 
 Every entry must be checked against the paper itself. Do not add a paper from a citation list, a search summary or an AI tool's output without opening it.
 
-- [ ] The link resolves to the paper (use the DOI where one exists).
+- [ ] The title link resolves to the paper (use the DOI where one exists).
 - [ ] Title, authors, venue and year match the paper.
 - [ ] **Citation** is in APA 7 style and its details match the paper. Update it when a preprint is published.
 - [ ] You have read at least the abstract, methods and results.
@@ -56,7 +56,7 @@ Every entry must be checked against the paper itself. Do not add a paper from a 
 ### Preprints and published versions
 
 - Keep **one entry per paper**, even if it exists as both a preprint and a published version.
-- Use the **published version** for the title, venue and year, and list it first under **Links**.
+- Use the **published version** for the title, venue and citation. For *Published + preprint*, add a link to the preprint after the status, for example `Published + preprint ([arXiv](https://arxiv.org/abs/...))`.
 - Set **Status** to:
   - *Published*: only the published version is available.
   - *Preprint*: not yet published.
@@ -68,10 +68,9 @@ Every entry must be checked against the paper itself. Do not add a paper from a 
 Copy this into the right category page:
 
 ```markdown
-#### Paper title (First author et al., Year)
-- **Status:** Published | Preprint | Published + preprint
+#### [Paper title](https://doi.org/...) (First author et al., Year)
+- **Status:** Published | Preprint | Published + preprint ([arXiv](https://arxiv.org/abs/...))
 - **Citation:** Full citation in APA 7 style (see [Citation style](#citation-style)).
-- **Links:** [Journal or venue](https://doi.org/...) · [Preprint](https://arxiv.org/abs/...)
 - **Approach:** What the authors did: data, method, and setting. 2–3 sentences.
 - **Evidence:** What they found, with key results. 1–3 sentences.
 - **Takeaway for practice:** What a modeler could reuse, and any caveats. 1–3 sentences.
@@ -81,12 +80,12 @@ Copy this into the right category page:
 
 ### Citation style
 
-Use **APA 7** for every citation. Always include the DOI as a full `https://doi.org/...` link when one exists.
+Use **APA 7** for every citation, but leave out the DOI or URL at the end. The paper title in the entry heading links to the paper instead (use the DOI link where one exists).
 
-- **Journal article:** Author, A. A., Author, B. B., & Author, C. C. (Year). Title of article in sentence case. *Journal Name in Title Case*, *Volume*(Issue), pages. https://doi.org/...
-- **Conference paper:** Author, A. A., & Author, B. B. (Year). Title of paper in sentence case. In *Proceedings Title* (pp. pages). Publisher. https://doi.org/...
-- **Preprint:** Author, A. A., & Author, B. B. (Year). *Title of preprint in sentence case* [Preprint]. Server name. https://doi.org/...
-- **Report:** Author, A. A., or Organization. (Year). *Title of report in sentence case* (Report No. xxx). Publisher. https://...
+- **Journal article:** Author, A. A., Author, B. B., & Author, C. C. (Year). Title of article in sentence case. *Journal Name in Title Case*, *Volume*(Issue), pages.
+- **Conference paper:** Author, A. A., & Author, B. B. (Year). Title of paper in sentence case. In *Proceedings Title* (pp. pages). Publisher.
+- **Preprint:** Author, A. A., & Author, B. B. (Year). *Title of preprint in sentence case* [Preprint]. Server name.
+- **Report:** Author, A. A., or Organization. (Year). *Title of report in sentence case* (Report No. xxx). Publisher.
 
 Notes:
 - Use sentence case for titles: capitalize only the first word, the first word after a colon, proper nouns and acronyms (for example LLM, GPS, ActivitySim).
