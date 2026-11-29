@@ -13,6 +13,7 @@ Open a pull request with your change.
   - [Verify the source](#verify-the-source)
   - [Preprints and published versions](#preprints-and-published-versions)
   - [Paper entry template](#paper-entry-template)
+  - [Citation style](#citation-style)
   - [Link a new paper to synthesis notes](#link-a-new-paper-to-synthesis-notes)
 - [Writing a synthesis note](#writing-a-synthesis-note)
   - [Synthesis note template](#synthesis-note-template)
@@ -46,6 +47,7 @@ Every entry must be checked against the paper itself. Do not add a paper from a 
 
 - [ ] The link resolves to the paper (use the DOI where one exists).
 - [ ] Title, authors, venue and year match the paper.
+- [ ] **Citation** is in APA 7 style and its details match the paper. Update it when a preprint is published.
 - [ ] You have read at least the abstract, methods and results.
 - [ ] **Approach** and **Evidence** describe what the authors actually did and found, paraphrased in your own words.
 - [ ] Any numbers you quote appear in the paper.
@@ -68,6 +70,7 @@ Copy this into the right category page:
 ```markdown
 #### Paper title (First author et al., Year)
 - **Status:** Published | Preprint | Published + preprint
+- **Citation:** Full citation in APA 7 style (see [Citation style](#citation-style)).
 - **Links:** [Journal or venue](https://doi.org/...) · [Preprint](https://arxiv.org/abs/...)
 - **Approach:** What the authors did: data, method, and setting. 2–3 sentences.
 - **Evidence:** What they found, with key results. 1–3 sentences.
@@ -75,6 +78,20 @@ Copy this into the right category page:
 - **Tags:** `Method: ...` `Data: ...` `Region: ...` `Topic: ...`
 - **Synthesis notes:** [Note title](../synthesis/note-file.md), or *None yet*
 ```
+
+### Citation style
+
+Use **APA 7** for every citation. Always include the DOI as a full `https://doi.org/...` link when one exists.
+
+- **Journal article:** Author, A. A., Author, B. B., & Author, C. C. (Year). Title of article in sentence case. *Journal Name in Title Case*, *Volume*(Issue), pages. https://doi.org/...
+- **Conference paper:** Author, A. A., & Author, B. B. (Year). Title of paper in sentence case. In *Proceedings Title* (pp. pages). Publisher. https://doi.org/...
+- **Preprint:** Author, A. A., & Author, B. B. (Year). *Title of preprint in sentence case* [Preprint]. Server name. https://doi.org/...
+- **Report:** Author, A. A., or Organization. (Year). *Title of report in sentence case* (Report No. xxx). Publisher. https://...
+
+Notes:
+- Use sentence case for titles: capitalize only the first word, the first word after a colon, proper nouns and acronyms (for example LLM, GPS, ActivitySim).
+- List up to 20 authors. For 21 or more, list the first 19, then "...", then the last author.
+- Many publisher pages offer an APA option under "Cite this article". Check it against these rules, because publisher formatting is not always correct.
 
 Tag guidance:
 - A `Method:` tag is **required** on every entry (for example `Method: LLM`, `Method: GNN`, `Method: VAE`, `Method: Random forest`). Use more than one if needed.

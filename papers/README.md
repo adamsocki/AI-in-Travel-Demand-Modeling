@@ -6,6 +6,7 @@ Papers are grouped by stage of the travel demand modeling workflow. Each categor
 - **Approach** and **Evidence** report what the *authors* did and found. They are paraphrased from the paper.
 - **Takeaway for practice** is the *curator's* view: what a modeler might reuse.
 - **Status** is one of *Published*, *Preprint* or *Published + preprint*.
+- **Citation** is the full reference in APA 7 style.
 - **Tags** record the AI method (for example `Method: LLM`, `Method: GNN`), data, region and topic. Search for a tag to find papers across categories.
 
 ## AI Applications Across the Travel Demand Modeling Workflow
