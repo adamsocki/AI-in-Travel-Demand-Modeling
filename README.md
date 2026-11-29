@@ -1,5 +1,11 @@
 # AI-in-Travel-Demand-Modeling
 
+![Indexed papers by stage of the travel demand modeling workflow, one square per paper, colored by method and marked by publication status](assets/banner-index.svg)
+
+[![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
+[![Papers](https://img.shields.io/badge/papers-59-blue.svg)](papers/README.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](contributing.md)
+
 This repository is a practitioner-oriented guide on how AI can be used in travel demand modeling. 
 
 There are two main purposes of this repository:
