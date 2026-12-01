@@ -116,7 +116,7 @@ Within the LLM period, the work moved in three steps:
    - Zhang & Xu tested reasoning models and domain prompts.
    - Vosoughkhosravi et al. moved from single choices to whole travel diaries.
 
-*Judgment:* the question has shifted from "can an LLM predict mode?" to "how much labeled data does it need, and what context should it be given?" The models changed as well, from GPT-3.5 to reasoning models (o3, o4-mini) and small open models fine-tuned on one GPU.
+The question has shifted from "can an LLM predict mode?" to "how much labeled data does it need, and what context should it be given?" The models changed as well, from GPT-3.5 to reasoning models (o3, o4-mini) and small open models fine-tuned on one GPU.
 
 ## Papers drawn on
 
@@ -151,9 +151,6 @@ The other results fit this pattern but are harder to compare:
 - **Alsaleh & Farooq:** the fine-tuned model's shares were also very close to observed (divergence 0.000245).
 - **Vosoughkhosravi et al.:** three of four LLMs came close to the observed 95.5% car share in generated diaries without being told who owns a vehicle. The index entry notes this may reflect a general belief that Americans drive, rather than inference about the person. Persona attributes did not always push in the right direction: the models gave parents more trips, while in the real diaries parents traveled less.
 
-### Rare modes stay hard
-
-Even Xu & Jiao's best setups reached an F1 of only 0.291 to 0.304 for bike and micromobility trips.
 
 ### What improves results
 
@@ -178,17 +175,14 @@ Even Xu & Jiao's best setups reached an F1 of only 0.291 to 0.304 for bike and m
 - **Xu & Jiao:** without retraining, LLMs scored above 0.80 on Tacoma and up to 0.896 on urban NHTS trips. The conventional models fell below 0.41 and 0.37.
 - **Nishida et al.:** GPT-4 was stable across datasets, while MNL accuracy varied widely depending on which dataset it was estimated on.
 
-### Text instead of numbers, without a generative LLM
-
-Yang et al. wrote about two million Baidu Maps trips as sentences and encoded them with a masked language model. They report that this kept prediction accuracy. Only the abstract was available for this note, so their results are not compared here.
 
 ## Where it fits in a modeling workflow
 
-*This section is judgment, informed by the papers above.*
+*My Take*
 
-**Small or new samples.** In a survey with few trips for a new mode or a small market segment, an LLM with retrieved examples could produce a first-cut prediction or a benchmark for a logit model. This is where Mo et al. found the LLM advantage.
+**Small or new samples.** In a survey with few trips for a new mode or a small market segment, an LLM with retrieved examples could produce a first-cut prediction or a benchmark for a logit model.
 
-**Transfer.** When a model must be applied to a region without its own survey, the transfer results in Xu & Jiao and Nishida et al. are the strongest case. They are still accuracy on observed choices, not forecasts.
+**Transfer.** When a model must be applied to a region without its own survey, the transfer results in Xu & Jiao and Nishida et al. are the strongest case. 
 
 **Checking mode shares.** Aggregate shares from an LLM could serve as a sanity check against a model's base-year shares. They should not be used as calibration targets.
 
@@ -205,8 +199,6 @@ Yang et al. wrote about two million Baidu Maps trips as sentences and encoded th
 **The same public datasets keep reappearing.** Swissmetro is used in four of the eight papers, and the London Passenger Mode Choice data in three. These datasets are public and may be in the models' training data. Mo et al.'s dominance check partly addresses memorization; the other papers do not test it.
 
 **The papers can't be compared directly.** Each uses different modes, metrics (accuracy, weighted or macro F1, divergence of shares) and sample sizes. Some report baselines taken from other papers.
-
-**Data and region.** Only Xu & Jiao and Zhang & Xu test mode choice on U.S. household travel surveys. Mo et al. use the NHTS for trip purpose only. Zhang & Xu's six modes include no transit or bike.
 
 **Model churn and cost.**
 
