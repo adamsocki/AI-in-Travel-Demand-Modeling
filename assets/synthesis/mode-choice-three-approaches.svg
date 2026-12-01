@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 650" width="1280" height="650" role="img" aria-labelledby="t d">
+<title id="t">Three ways to predict mode choice</title>
+<desc id="d">Comparison of three approaches to mode choice, with an illustrative trip. A logit model reads a fixed list of numbers, learns coefficients from a travel survey, and gives probabilities plus coefficients, elasticities and value of time; it gives up nonlinear effects unless added by hand. Machine learning reads the same numbers, learns patterns from a large labeled sample, and gives a predicted mode with hidden logic. A large language model reads a written description, draws on general knowledge plus a few examples, and gives a predicted mode and a stated reason; it gives up elasticities and value of time, and each prediction costs time and money.</desc>
+<rect width="1280" height="650" fill="#F8F7F2"/>
+<rect x="40" y="30" width="384" height="596" rx="10" fill="#FFFFFF" fill-opacity="0.55" stroke="#D8DDD5" stroke-width="1.5"/>
+<rect x="40" y="30" width="384" height="6" rx="3" fill="#204E4A"/>
+<text x="64.0" y="70.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" fill="#204E4A" text-anchor="start">Logit model</text>
+<text x="64.0" y="94.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#204E4A" text-anchor="start" font-style="italic">Explains why</text>
+<text x="64.0" y="128.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">READS</text>
+<text x="64.0" y="298.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">LEARNS FROM</text>
+<text x="64.0" y="398.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">GIVES BACK</text>
+<text x="64.0" y="558.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">GIVES UP</text>
+<rect x="64" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="102.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">24 min</text>
+<text x="102.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">car time</text>
+<rect x="148" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="186.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">$3.50</text>
+<text x="186.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">parking</text>
+<rect x="232" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="270.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">31 min</text>
+<text x="270.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">transit time</text>
+<rect x="316" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="354.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">2</text>
+<text x="354.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">cars</text>
+<text x="64.0" y="230.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start" font-style="italic">a fixed list of numbers</text>
+<path d="M232.0 242 V270 M226.0 263 L232.0 271 L238.0 263" fill="none" stroke="#9AA3A8" stroke-width="2"/>
+<text x="64.0" y="322.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">Coefficients estimated</text>
+<text x="64.0" y="342.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">from a travel survey</text>
+<path d="M232.0 352 V372 M226.0 365 L232.0 373 L238.0 365" fill="none" stroke="#9AA3A8" stroke-width="2"/>
+<text x="64.0" y="429.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start">Car</text>
+<rect x="130" y="418" width="136" height="14" rx="2" fill="#204E4A"/>
+<text x="272.4" y="430.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start">0.62</text>
+<text x="64.0" y="453.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start">Transit</text>
+<rect x="130" y="442" width="53" height="14" rx="2" fill="#204E4A"/>
+<text x="188.8" y="454.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start">0.24</text>
+<text x="64.0" y="477.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start">Walk</text>
+<rect x="130" y="466" width="31" height="14" rx="2" fill="#204E4A"/>
+<text x="166.8" y="478.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start">0.14</text>
+<text x="64.0" y="514.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start" font-style="italic">plus coefficients, elasticities, value of time</text>
+<line x1="64" y1="538" x2="400" y2="538" stroke="#D8DDD5"/>
+<text x="64.0" y="582.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#263238" text-anchor="start">Nonlinear effects added by hand;</text>
+<text x="64.0" y="602.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#263238" text-anchor="start">needs a survey sample</text>
+<rect x="448" y="30" width="384" height="596" rx="10" fill="#FFFFFF" fill-opacity="0.55" stroke="#D8DDD5" stroke-width="1.5"/>
+<rect x="448" y="30" width="384" height="6" rx="3" fill="#55626B"/>
+<text x="472.0" y="70.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" fill="#55626B" text-anchor="start">Machine learning</text>
+<text x="472.0" y="94.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#55626B" text-anchor="start" font-style="italic">Predicts well</text>
+<text x="472.0" y="128.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">READS</text>
+<text x="472.0" y="298.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">LEARNS FROM</text>
+<text x="472.0" y="398.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">GIVES BACK</text>
+<text x="472.0" y="558.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">GIVES UP</text>
+<rect x="472" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="510.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">24 min</text>
+<text x="510.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">car time</text>
+<rect x="556" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="594.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">$3.50</text>
+<text x="594.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">parking</text>
+<rect x="640" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="678.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">31 min</text>
+<text x="678.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">transit time</text>
+<rect x="724" y="138" width="76" height="40" rx="4" fill="#DCE8DF"/>
+<text x="762.0" y="164.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#204E4A" text-anchor="middle">2</text>
+<text x="762.0" y="196.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#55626B" text-anchor="middle">cars</text>
+<text x="472.0" y="230.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start" font-style="italic">the same numbers, plus GPS or other data</text>
+<path d="M640.0 242 V270 M634.0 263 L640.0 271 L646.0 263" fill="none" stroke="#9AA3A8" stroke-width="2"/>
+<text x="472.0" y="322.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">Patterns fitted to a large</text>
+<text x="472.0" y="342.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">labeled sample</text>
+<path d="M640.0 352 V372 M634.0 365 L640.0 373 L646.0 365" fill="none" stroke="#9AA3A8" stroke-width="2"/>
+<rect x="472" y="416" width="84" height="64" rx="6" fill="#263238"/>
+<text x="514.0" y="453.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="26" font-weight="600" fill="#F8F7F2" text-anchor="middle">?</text>
+<path d="M564 448 H598 M591 442 L599 448 L591 454" fill="none" stroke="#9AA3A8" stroke-width="2"/>
+<text x="610.0" y="455.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#263238" text-anchor="start">Transit</text>
+<text x="472.0" y="514.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start" font-style="italic">a predicted mode; the logic stays hidden</text>
+<line x1="472" y1="538" x2="808" y2="538" stroke="#D8DDD5"/>
+<text x="472.0" y="582.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#263238" text-anchor="start">Hard to interpret; needs a</text>
+<text x="472.0" y="602.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#263238" text-anchor="start">large sample from the region</text>
+<rect x="856" y="30" width="384" height="596" rx="10" fill="#FFFFFF" fill-opacity="0.55" stroke="#B66A46" stroke-width="2.5"/>
+<rect x="856" y="30" width="384" height="6" rx="3" fill="#B66A46"/>
+<text x="880.0" y="70.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="24" font-weight="600" fill="#B66A46" text-anchor="start">Large language model</text>
+<text x="880.0" y="94.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B66A46" text-anchor="start" font-style="italic">Works with little data</text>
+<text x="880.0" y="128.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">READS</text>
+<text x="880.0" y="298.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">LEARNS FROM</text>
+<text x="880.0" y="398.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">GIVES BACK</text>
+<text x="880.0" y="558.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#55626B" text-anchor="start">GIVES UP</text>
+<rect x="880" y="138" width="336" height="76" rx="4" fill="#DCE8DF"/>
+<text x="894.0" y="161.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="14" font-weight="500" fill="#204E4A" text-anchor="start">“A 34-year-old commuter with two cars.</text>
+<text x="894.0" y="181.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="14" font-weight="500" fill="#204E4A" text-anchor="start">Driving takes 24 minutes and parking costs</text>
+<text x="894.0" y="201.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="14" font-weight="500" fill="#204E4A" text-anchor="start">$3.50. Transit takes 31 minutes.”</text>
+<text x="880.0" y="230.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start" font-style="italic">a written description of traveler and trip</text>
+<path d="M1048.0 242 V270 M1042.0 263 L1048.0 271 L1054.0 263" fill="none" stroke="#9AA3A8" stroke-width="2"/>
+<text x="880.0" y="322.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">General knowledge from pretraining,</text>
+<text x="880.0" y="342.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#263238" text-anchor="start">plus a few example trips</text>
+<path d="M1048.0 352 V372 M1042.0 365 L1048.0 373 L1054.0 365" fill="none" stroke="#9AA3A8" stroke-width="2"/>
+<text x="880.0" y="438.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="20" font-weight="600" fill="#263238" text-anchor="start">Transit</text>
+<text x="880.0" y="468.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="15" font-weight="500" fill="#B66A46" text-anchor="start" font-style="italic">“Parking costs add up, and the</text>
+<text x="880.0" y="488.0" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-size="15" font-weight="500" fill="#B66A46" text-anchor="start" font-style="italic">train is only a few minutes slower.”</text>
+<text x="880.0" y="514.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238" text-anchor="start" font-style="italic">a predicted mode and a stated reason</text>
+<line x1="880" y1="538" x2="1216" y2="538" stroke="#D8DDD5"/>
+<text x="880.0" y="582.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#263238" text-anchor="start">No elasticities or value of time;</text>
+<text x="880.0" y="602.0" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#263238" text-anchor="start">time and cost per prediction</text>
+</svg>
