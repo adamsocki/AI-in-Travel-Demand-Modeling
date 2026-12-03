@@ -8,6 +8,19 @@
 
 ### LLM Agents for Travel Diary Generation
 
+#### [CityBehavEx: A Scalable and Empirically Validated LLM-Assisted Urban Simulation Platform](https://doi.org/10.48550/arXiv.2607.12086) (Santos et al., 2026)
+- **Status:** Preprint
+- **Citation:** Santos, G. H., Viana, A. C., & Silva, T. H. (2026). *CityBehavEx: A scalable and empirically validated LLM-assisted urban simulation platform* [Preprint]. arXiv.
+- **Approach:** Open source urban sim tool. LLM is not called per agent but instead an LLM writes a pool of daily diaries (15 min blocks, HOME/WORK/OTHER) and ~1,000 scored profile-diary pairs. Allows for a much faster (and more efficent, maybe) way to use LLM within large population areas. Those are then used to train small ModernBERT cross-encoders. The cross-encoders will then score diaries, point of interest types and activities for clusters of agents (clustered by person type). Destinations use exploration/preferential return...interesting! Mode choice is deterministic/rules based (distance thresholds, vehicle access), not LLM. Tested on Greater Paris GPS, Shanghai CDR and YJMOB (Nagoya). Compared to AgentSociety and CitySim.
+- **Evidence:**
+  - 500 agents, 7 days: 2.49 min. AgentSociety ~78 hrs, CitySim ~84 hrs.
+  - 100,000 agents, 75 days: 29.2 min on one RTX 5090.
+  - Paris mode share: car 58.4% of trips vs 36.9% observed.
+  - Authors say destinations often land in the wrong neighborhoods (weak OD match).
+- **Takeaway for practice:** *To be added.*
+- **Tags:** `Method: LLM` `Method: Fine-tuning` `Data: Trajectory data` `Topic: Scalability` `Topic: Activity-based simulation` `Topic: Diary`
+- **Synthesis notes:** *None yet*
+
 #### [From Personas to Travel Diaries: Evaluating LLM Agents for Travel Behavior and Mode Choice Simulation](https://doi.org/10.2139/ssrn.7541503) (Vosoughkhosravi et al., 2026)
 - **Status:** Preprint
 - **Citation:** Vosoughkhosravi, S., Erfani, A., & Mohammadi-Mavi, H. (2026). *From personas to travel diaries: Evaluating LLM agents for travel behavior and mode choice simulation* [Preprint]. SSRN.
