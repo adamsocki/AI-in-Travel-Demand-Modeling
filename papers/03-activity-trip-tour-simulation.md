@@ -22,7 +22,7 @@
   - *Cost:* $5.19 (GPT-5.6) and $3.28 (Claude Opus 4.8) for 450 diaries. The local models had zero marginal cost.
 - **Takeaway for practice:** The agents generate a *typical* day for a type of person. This makes them more useful for aggregate mode shares and scenario testing. Mix of local and fonteir models is better. The high car share may reflect a general belief that Americans drive rather than true person-level inference. Limitations: 150 employed workers, one prompt, one temperature, and no spatial or level-of-service inputs.
 - **Tags:** `Method: LLM` `Method: LLM agents` `Method: Persona prompting` `Method: Zero-shot prompting` `Data: ATUS` `Region: US` `Topic: Telework`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 #### [Generating Individual Travel Diaries Using Large Language Models Informed by Census and Land-Use Data](https://doi.org/10.48550/arXiv.2509.09710) (Golrokh Amin et al., 2026)
 - **Status:** Preprint
