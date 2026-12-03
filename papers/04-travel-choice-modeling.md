@@ -11,110 +11,125 @@
 #### [Benchmarking Retrieval-Augmented Generation Strategies for Large Language Model-Based Travel Mode Choice Prediction](https://doi.org/10.1016/j.tbs.2026.101375) (Xu & Jiao, 2027)
 - **Status:** Published + preprint ([arXiv](https://arxiv.org/abs/2508.17527))
 - **Citation:** Xu, Y., & Jiao, J. (2027). Benchmarking retrieval-augmented generation strategies for large language model-based travel mode choice prediction. *Travel Behaviour and Society*, *46*, Article 101375.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors used 2,847 trips made within Seattle in May 2023 from the 2023 Puget Sound Regional Council Household Travel Survey, split 80/20 into training and test sets, and predicted one of four modes (drive, walk, transit, bike/micromobility) from traveler and trip attributes. Each trip was written as a sentence, and the training trips became a searchable store (OpenAI text-embedding-3-large embeddings, FAISS index), so that four similar past trips with their observed modes could be added to the prompt for each test trip. They compared zero-shot prompting with four ways of choosing those examples (basic similarity search, one example per mode, re-ranking 20 candidates with a cross-encoder, and the last two combined) on GPT-4o, o4-mini and o3, against MNL, random forest and MLP baselines. Transfer without retraining was tested on 569-trip samples from Tacoma and from urban trips in the 2022 NHTS.
+- **Evidence:**
+  - *Accuracy:* GPT-4o with one-example-per-mode retrieval plus re-ranking had the highest accuracy, 0.808 (weighted F1 0.790). The conventional baselines reached 0.736 to 0.747, and every retrieval setup beat them.
+  - *Retrieval does not help every model equally:* o3 scored 0.783 zero-shot, dropped with basic (0.782) and one-per-mode (0.769) retrieval, and improved only with the combined strategy (0.801).
+  - *Rare modes:* Bike/micromobility F1 stayed at 0.291 to 0.304 even with the best strategy. The authors point to the lack of mode-specific travel time, cost and transit access variables.
+  - *Transfer:* Without retraining, the LLMs scored above 0.80 on Tacoma while the conventional models stayed below 0.41. On NHTS the conventional models were below 0.37 and the best LLM result was 0.896 (GPT-4o with basic retrieval).
+- **Takeaway for practice:** A household travel survey you already hold can serve as the retrieval store, so a general LLM can predict mode for new trips and for other areas without retraining; this beat the conventional models in the authors' tests, including on Tacoma and NHTS trips. The gain depends on the model and on how examples are chosen, bike/micromobility stayed poorly predicted, and the test covered four modes in one region's survey.
 - **Tags:** `Method: LLM` `Method: RAG` `Data: Puget Sound travel survey` `Region: US` `Topic: Mode choice`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 #### [Large language models for travel behavior prediction](https://doi.org/10.1016/j.trip.2026.102124) (Mo et al., 2026)
 - **Status:** Published
 - **Citation:** Mo, B., Xu, H., Ma, R., Cho, J.-H., Zhuang, D., Guo, X., & Zhao, J. (2026). Large language models for travel behavior prediction. *Transportation Research Interdisciplinary Perspectives*, *38*, Article 102124.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors compared three ways of using LLMs when only a few labeled examples are available: zero-shot prompting with an expert-written prompt, "textual-gradient" prompt optimization (an LLM reviews its mistakes on a small labeled set and rewrites the prompt), and text-embedding-3-small embeddings fed to MNL, random forest and neural network models. Two tasks were mode choice (the Swissmetro stated preference survey, 1,004 individuals and 9,036 responses, and the London Passenger Mode Choice data), and one was trip purpose from the 2017 NHTS in four groups. Baselines were MNL, random forest, neural networks and TabPFN given the same 10, 100 or 1,000 labeled examples, tested on 200 held-out cases over 5 random samples, with models ranging from gpt-3.5-turbo-1106 and gpt-4-turbo to GPT-4o, GPT-4o-mini and Llama 3.1 8B and 70B at temperature 0.
+- **Evidence:**
+  - *Labeled-data budget:* With 10 labeled examples, the best direct-LLM setup was the top method on all three tasks (Swissmetro accuracy 0.576 against 0.488 for TabPFN). With 100, MNL was best on London (0.512) and NHTS (0.407). With 1,000, the conventional and tabular models came out ahead. The LLM advantage was significant against every comparator only for Swissmetro at 10 examples, and most NHTS differences were not significant.
+  - *Learned prompts:* Prompt optimization could match a hand-crafted prompt. On London, GPT-3.5 rose from 0.343 to 0.440 at 100 examples, against 0.433 with the expert prompt.
+  - *Embeddings:* Embedding-based models trailed direct prompting at 10 examples on all tasks and became competitive at 100 on London and NHTS.
+  - *Reasoning checks:* When one alternative was made clearly best, GPT-4o-mini switched to it in 87.9% of cases. The authors caution that the generated explanations can contain reasoning errors and preferences that were not in the input.
+- **Takeaway for practice:** Where only a handful of labeled trips exist (about 10), prompting an LLM can beat conventional models, which suggests a starting point for data-poor settings such as a new area or a small survey. With 100 to 1,000 labeled trips, MNL and tabular models matched or beat the LLM, so it does not replace them where a full survey is available. The authors also caution that the LLM's explanations can contain errors.
 - **Tags:** `Method: LLM` `Method: Prompting` `Data: NHTS` `Region: US` `Topic: Mode choice` `Topic: Trip purpose`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 #### [Aligning LLM with Humans for Travel Choices: A Persona-Based Embedding Learning Approach](https://doi.org/10.1287/trsc.2025.0330) (Liu et al., 2026)
 - **Status:** Published
 - **Citation:** Liu, T., Li, M., & Yin, Y. (2026). Aligning LLM with humans for travel choices: A persona-based embedding learning approach. *Transportation Science*, *60*(5), 806–827.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors used the Swissmetro stated preference survey, filtered to respondents who could choose among train, car and Swissmetro (1,004 respondents, 9,036 choices). GPT-4o read all nine choices of 250 respondents and wrote a "persona" for each, rating travel time, cost, flexibility, habit, comfort and trip purpose from 1 to 10. For a new traveler, a persona is drawn from this set with probabilities from a learned "loading function" that places gender, age, income and user group in a four-dimensional embedding and favors personas from nearby groups; it was estimated on 200 choices with a stochastic EM algorithm, without fine-tuning the LLM. On 400 test choices it was compared with an MNL, zero-shot and few-shot GPT-4o, and random persona draws, on mode shares (Jensen-Shannon divergence, JSD) and individual choices (macro and weighted F1).
+- **Evidence:** The method had the lowest mode-share error and highest F1 of the models tested: JSD 0.021, macro F1 0.556, weighted F1 0.683. Against MNL it cut the mode-share divergence by 95.7% (from 0.483) and raised macro and weighted F1 by 17.3% and 12.7%. Without personas, zero-shot GPT-4o overestimated the Swissmetro share by 31.3% and underestimated car by 34.3%. The learned embeddings grouped travelers into six behavior clusters driven by age, past car or rail use, and gender. The authors note that testing was limited to Swissmetro because of data access constraints.
+- **Takeaway for practice:** Giving the LLM survey-derived personas, matched to traveler groups, brought predicted mode shares much closer to observed shares than zero-shot prompting or MNL did, which matters most for aggregate demand work. 
 - **Tags:** `Method: LLM` `Method: Embedding learning` `Data: Swissmetro` `Region: Switzerland` `Topic: Mode choice` `Topic: Alignment`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 #### [TransMode-LLM: Feature-Informed Natural Language Modeling with Domain-Enhanced Prompting for Travel Behavior Modeling](https://doi.org/10.48550/arXiv.2601.13763) (Zhang & Xu, 2026)
 - **Status:** Preprint
 - **Citation:** Zhang, M., & Xu, Y. (2026). *TransMode-LLM: Feature-informed natural language modeling with domain-enhanced prompting for travel behavior modeling* [Preprint]. arXiv.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors used the 2022 NextGen NHTS, cleaned to 22,868 trips with 85 attributes, ranked the variables with an ensemble of feature-selection methods and kept the top 15. Each trip was written as a short text, and GPT-4o, GPT-4o-mini, o3-mini and o4-mini predicted the mode zero-shot, one-shot and few-shot (2, 3, 5 or 10 examples), with and without a "domain-enhanced" prompt that adds NHTS mode definitions and a three-step reasoning procedure (feasibility check, contextual analysis, mode selection). Prediction covered six of the 20 NHTS modes (car, van, SUV/crossover, pickup truck, school bus, walk) on samples of 100 to 1,000 trips, against LogitBoost and gradient boosting baselines.
+- **Evidence:**
+  - *Zero-shot:* o4-mini reached 0.4500 to 0.5750 accuracy, against 0.4400 to 0.5100 for LogitBoost and 0.3700 to 0.5040 for gradient boosting. It was ahead at 200, 500 and 1,000 trips but behind LogitBoost at 100 (0.4500 against 0.5100).
+  - *Examples:* Adding examples raised accuracy in most model and sample-size combinations, by 3.6% to 42.9% (relative), but not always. For o4-mini at 1,000 trips, one example lowered accuracy from 57.50% to 54.00%.
+  - *Domain knowledge:* The domain-enhanced prompt raised GPT-4o accuracy at every sample size (+2.27% to +12.50%) but lowered the reasoning models' accuracy in 5 of 8 cases, by up to 20.00% for o3-mini at 100 trips.
+  - *Limitations the authors note:* U.S. data only, from a car-oriented country, and no breakdown by demographic group.
+- **Takeaway for practice:** Adding examples or domain knowledge to the prompt does not reliably help, and the effect differs by model (the domain prompt lowered accuracy for the reasoning models in most cases), so prompt changes should be tested for each model rather than assumed. The test covered six U.S. modes, mostly car types.
 - **Tags:** `Method: LLM` `Method: Few-shot prompting` `Topic: Mode choice`
-- **Synthesis notes:** *None yet*
-
-#### [Large language models for travel mode choice modelling: A benchmark against discrete choice models](https://doi.org/10.2139/ssrn.7525512) (Chen & Vosough, 2026)
-- **Status:** Preprint
-- **Citation:** Chen, J., & Vosough, S. (2026). *Large language models for travel mode choice modelling: A benchmark against discrete choice models* [Preprint]. SSRN.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
-- **Tags:** `Method: LLM` `Method: Discrete choice model` `Topic: Mode choice` `Topic: Benchmarking`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 #### [Large Language Models Predict Transportation Mode Choice Behavior for a Variety of Alternative Sets](https://doi.org/10.1177/03611981251352499) (Nishida et al., 2025)
 - **Status:** Published
 - **Citation:** Nishida, R., Ishigaki, T., & Onishi, M. (2025). Large language models predict transportation mode choice behavior for a variety of alternative sets. *Transportation Research Record: Journal of the Transportation Research Board*, *2679*(12), 249–264.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors turned four public mode choice datasets from the Biogeme website into sentences: London Passenger Mode Choice, Optima and Swissmetro (Switzerland), and a Netherlands dataset, with 2 to 4 alternatives each. They sampled 1,700 records from each and split them 4:1 into training and test sets. Three approaches to differing choice sets were compared: a fine-tuned DistilBERT model that scores each alternative as chosen or not ("BERT-DCM"), trained on one dataset and applied to the others; GPT-3.5-turbo-0125 and GPT-4-0613 prompted zero-shot and with 1, 3, 5 or 10 examples, with and without traveler attributes; and an MNL with travel time and cost only, estimated on one dataset and applied to the others.
+- **Evidence:** GPT-4 predicted better than GPT-3.5 and had similar or better accuracy than MNL on most datasets. MNL accuracy varied widely with the dataset its parameters came from, while GPT-4 was stable, and BERT-DCM was almost always less accurate. Adding age, gender and trip purpose to the prompt improved both GPT models; more examples helped on the four-alternative London data but lowered performance on the two-alternative Netherlands data. Results are reported in figures only. The authors note that an LLM prediction took about 0.75 s, and that value of time and welfare measures cannot be derived from it.
+- **Takeaway for practice:** An LLM prompted with a trip's attributes handled mode choice across datasets with different choice sets without retraining, where MNL parameters carried over poorly, and adding age, gender and trip purpose helped. It gives predictions only, so it cannot supply value of time.
 - **Tags:** `Method: LLM` `Topic: Mode choice` `Topic: Choice sets`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 #### [Towards Locally Deployable Fine-Tuned Causal Large Language Models for Mode Choice Behaviour](https://doi.org/10.48550/arXiv.2507.21432) (Alsaleh & Farooq, 2025)
 - **Status:** Preprint
 - **Citation:** Alsaleh, T., & Farooq, B. (2025). *Towards locally deployable fine-tuned causal large language models for mode choice behaviour* [Preprint]. arXiv.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors ran eleven quantized open-weight LLMs of 1 to 12 billion parameters (from the Llama 3, Qwen 2.5, Gemma 3, Mistral, Stealth and DeepSeek-R1-Distill families) on a local desktop. They tested them on Swissmetro (stated preference), a restricted stated preference survey of 159 future residents of a development in Mississauga, Ontario, and the London Passenger Mode Choice revealed preference data, varying zero-shot against five random or five similarity-selected examples, reasoning against direct prompts, and temperature, for 396 configurations of 200 test cases each (79,200 predictions). They then fine-tuned Gemma 3 12B on Swissmetro with QLoRA on a single 12 GB GPU ("LiTransMC") and analyzed the models' written explanations.
+- **Evidence:**
+  - *Fine-tuned model:* On Swissmetro, LiTransMC reached a weighted F1 of 0.6845, against 0.6246 for the best untuned local run. Results reported by earlier studies on the same data were 0.648 for GPT-3.5 Turbo, 0.543 to 0.683 for GPT-4o depending on the method, 0.676 for a neural network, 0.646 for random forest, and 0.639 and 0.606 for MNL; these were taken from those papers, not re-run.
+  - *Mode shares:* LiTransMC's predicted shares were close to observed (JSD 0.000245, against 0.000986 for the best untuned local run, 0.021 for the best reported GPT-4o setup and 0.483 for MNL).
+  - *What matters:* The choice of model explained 70.6% (Swissmetro) and 75.8% (London) of the explained variance in weighted F1, and example selection 79.8% on the Mississauga survey. Prompt style and temperature together explained under 2% everywhere.
+  - *Datasets:* Untuned models scored lower on the Mississauga survey (best mean weighted F1 0.462) than on Swissmetro (0.619) or London (0.661).
+- **Takeaway for practice:** Small open models (1 to 12 billion parameters) run on a desktop, and fine-tuning one on a single 12 GB GPU gave the best Swissmetro result of those compared, which suggests an option where data cannot leave the agency or API cost is a concern. Results depend heavily on which model is chosen and how examples are selected. The fine-tuning was done on Swissmetro dataset only.
 - **Tags:** `Method: LLM` `Method: Fine-tuning` `Method: Local models` `Topic: Mode choice`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 #### [Applying masked language model for transport mode choice behavior prediction](https://doi.org/10.1016/j.tra.2024.104074) (Yang et al., 2024)
 - **Status:** Published
 - **Citation:** Yang, Y., Zhang, W., Lin, H., Liu, Y., & Qu, X. (2024). Applying masked language model for transport mode choice behavior prediction. *Transportation Research Part A: Policy and Practice*, *184*, Article 104074.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors used about two million trip records from Baidu Maps navigation data in five major Chinese cities. They first analyzed how mode shares change with trip distance and whether observed choices follow the shortest-distance, least-time or lowest-cost option. They then wrote each trip's information as a sentence, converted it to word vectors with a masked language model, and fed those to a supervised model to predict mode, comparing text-based with numerical inputs.
+- **Evidence:** Authors exploratory analysis demonstrated clear spatial variations in distance-based mode share across cities, supporting the need for context-aware personilezed representations over rigid shortest-time or lowest-cost utility assumptions. Combining MLM-generated text embeddings with LightGBM achieved a weighted F1-score of 0.7124, outperformaing traditional numerical utility standard tabular.
+- **Takeaway for practice:** Recognize the current practice of mode choice based on utility theory has some defiencies. Providing more context along with numerical methods can help with better prediction of mode choice.
 - **Tags:** `Method: Masked language model` `Data: Baidu Maps` `Region: China` `Topic: Mode choice`
-- **Synthesis notes:** *None yet*
+- **Synthesis notes:** [Can a large language model predict mode choice well enough to use in a travel model?](../synthesis/llm-mode-choice-prediction.md)
 
 ### Next-Location and Individual Trip Prediction
 
 #### [A foundational individual mobility prediction model based on open-source large language models](https://doi.org/10.1016/j.trc.2026.105562) (Qin et al., 2026)
 - **Status:** Published
 - **Citation:** Qin, Z., Wang, L., Ling, Y., Pereira, F. C., & Ma, Z. (2026). A foundational individual mobility prediction model based on open-source large language models. *Transportation Research Part C: Emerging Technologies*, *185*, Article 105562.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** The authors fine-tuned an open-weight model, LLaMA-3.1-8B-Instruct, to predict a person's next location or next transit station from their travel history written as text, with location labels replaced by integer IDs so the model learns movement patterns rather than place names. About 100K training examples were built from GPS tracks (Geolife, Beijing), Foursquare check-ins (New York) and Hong Kong MTR fare card trips, using GPT-4o mini to write varied task instructions, and tuned with parameter-efficient LoRA variants on one workstation. Transfer was tested on unseen data (Foursquare Tokyo and 415 global cities, Hangzhou metro), and robustness on Hong Kong periods with a network change, a fare discount, concerts and incidents, against three deep learning models (DeepMove, MobTCast, MHSA) and the prompt-only LLM-Mob.
+- **Evidence:**
+  - *Training cities:* It had the highest accuracy on every dataset: 58.51% on Geolife (LLM-Mob 45.10%, MHSA 31.40%), 41.21% on Foursquare New York (LLM-Mob 27.40%), and 87.86% and 70.93% for Hong Kong origins and destinations (MHSA 83.55% and 66.00%).
+  - *Unseen data:* It beat LLM-Mob on GPT-4o mini, for example 89.24% against 74.03% for Hangzhou origins and 25.42% against 16.26% on Foursquare global, at a reported cost of $0.7 against $43.8. The deep learning baselines could not be applied to new cities.
+  - *Disruptions:* Under the fare discount its destination accuracy fell by 3.13%, against more than 10% for the deep learning models.
+  - *Limitations the authors note:* Accuracy is low on sparse check-in data, and step-by-step reasoning can carry an early error through to the answer.
+- **Takeaway for practice:** One open-weight model fine-tuned once on several datasets can predict next locations in cities it was not trained on, at a much lower reported cost than a prompted hosted model, and it held up better than the deep learning baselines when fares or the network changed. It predicts where a person goes next from their history (GPS tracks, check-ins, fare cards), so it needs per-person history data. 
 - **Tags:** `Method: LLM` `Method: Fine-tuning` `Method: Open-weight models` `Topic: Mobility prediction` `Topic: Transfer learning`
 - **Synthesis notes:** *None yet*
 
 #### [LingoTrip: Spatiotemporal context prompt driven large language model for individual trip prediction](https://doi.org/10.1016/j.jpubtr.2025.100117) (Qin et al., 2025)
 - **Status:** Published
 - **Citation:** Qin, Z., Zhang, P., Wang, L., & Ma, Z. (2025). LingoTrip: Spatiotemporal context prompt driven large language model for individual trip prediction. *Journal of Public Transportation*, *27*, Article 100117.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** LingoTrip predicts the station where a transit rider's next trip will start. It writes the rider's smart card history into a prompt for ChatGPT-3.5-Turbo (temperature 0, no training), combining a summary of the rider's most frequent stations and times, the 40 earlier and 5 most recent activities, and real station names, so the model can use what it knows about each station's surroundings as a stand-in for land use. Data are Hong Kong MTR fare card records for 500 riders from January to March 2018 (5,260 test trips), compared with a first-order Markov chain, three deep learning models (DeepMove, MobTCast, MHSA) and the earlier LLM-Mob prompt method.
+- **Evidence:**
+  - *New riders:* On 5,000 riders not used to train the baselines, LingoTrip was the most accurate at 79.62%, ahead of DeepMove (76.94%), MobTCast (76.58%), LLM-Mob (70.64%), the Markov chain (66.08%) and MHSA (51.72%).
+  - *Station names matter:* Accuracy on the main test set was 80.59%. Replacing station names with numeric IDs and removing the city description lowered it to 73.53%.
+  - *Training data:* LingoTrip led for small to medium training sets; the deep learning models improved as training data grew (shown in a chart only).
+  - *Errors:* Of 1,021 wrong predictions, about one third had the true station missing from the prompt's history. The authors also note hallucination, a paid API call per prediction, and possible changes between model versions.
+- **Takeaway for practice:** For transit riders with smart card histories, a prompt including real station names and a history summary, with no model training, beat the trained baselines on riders they had not seen. Station names carried useful information, as the 7-point drop without them shows. Practical limits noted by the authors are one paid API call per prediction, hallucination, and possible changes between model versions.
 - **Tags:** `Method: LLM` `Method: Prompting` `Data: Land use` `Topic: Trip prediction`
 - **Synthesis notes:** *None yet*
 
 #### [Where Would I Go Next? Large Language Models as Human Mobility Predictors](https://doi.org/10.48550/arXiv.2308.15197) (Wang et al., 2024)
 - **Status:** Preprint
 - **Citation:** Wang, X., Fang, M., Zeng, Z., & Cheng, T. (2024). *Where would I go next? Large language models as human mobility predictors* [Preprint]. arXiv.
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** LLM-Mob writes a person's movement history into a prompt and asks GPT-3.5 (gpt-3.5-turbo-0613, temperature 0) to predict the next place the person will stay and explain why, without training a model. The prompt separates 40 longer-term "historical stays" from the 5 most recent "context stays" and can include the time of the stay being predicted. Tests use Geolife GPS tracks (45 users, 3,459 test cases) and Foursquare New York check-ins (535 users, 12,141 test cases), against a first-order Markov chain and five deep learning models (LSTM, LSTM-Attn, DeepMove, MobTCast, MHSA).
+- **Evidence:** With the target time given, top-1 accuracy was 45.1% on Geolife against 31.4% for the best baseline (MHSA), and 27.4% on Foursquare against 20.2% (MobTCast and MHSA). Removing the long-term history caused the largest drop, while results changed little at temperature 0.5 (44.6%), with paraphrased prompts (44.9%) or with GPT-4 (45.3%). The authors note one paid API call per prediction, fabricated explanations (calling a place a restaurant with no basis), and drift as the models are updated.
+- **Takeaway for practice:** A prompt-only approach needs no training data, and it beat the trained baselines on Geolife and Foursquare New York, so it works as a quick baseline for next-location prediction. Absolute accuracy is still modest (45.1% and 27.4%), and the authors flag one paid API call per prediction, made-up explanations, and drift as the hosted models are updated.
 - **Tags:** `Method: LLM` `Method: Prompting` `Topic: Next-location prediction`
 - **Synthesis notes:** *None yet*
 
 #### [Mobility-LLM: Learning Visiting Intentions and Travel Preference from Human Mobility Data with Large Language Models](https://doi.org/10.52202/079017-1141) (Gong et al., 2024)
 - **Status:** Published
 - **Citation:** Gong, L., Lin, Y., Zhang, X., Lu, Y., Han, X., Liu, Y., Guo, S., Lin, Y., & Wan, H. (2024). Mobility-LLM: Learning visiting intentions and travel preference from human mobility data with large language models. In *Advances in Neural Information Processing Systems 37* (pp. 36185–36217). Neural Information Processing Systems Foundation, Inc. (NeurIPS).
-- **Approach:** *To be added.*
-- **Evidence:** *To be added.*
-- **Takeaway for practice:** *To be added.*
+- **Approach:** Mobility-LLM adds small trainable modules around a pre-trained language model so it can read check-in sequences (time-stamped visits to points of interest logged in location-based apps). A memory network turns recent visits into a "visiting intention", and a learned pool of preference words (16 in each of occupation, activity and lifestyle) is matched to each user and fed in as prompts. The default backbone, TinyLlama, is partly frozen and adapted with LoRA, and the model is trained separately on four public check-in datasets (Gowalla, WeePlace, Brightkite, Foursquare; 44,716 to 413,563 samples) for next-location prediction, identifying which user made a trajectory, and arrival time, against task-specific deep learning baselines.
+- **Evidence:** It had the best next-location results on all four datasets, with average gains of 17.19% and 7.49% over the two strongest baselines (CACSR and ReMVC), though top-1 accuracy is low in absolute terms (11.87% on Gowalla). It beat the baselines by an average of 47.3% at identifying users, but gains in arrival time were small and not universal. Trained on 5% of the data it still beat the baselines, and replacing the LLM with a standard transformer lowered Gowalla accuracy from 11.87% to 10.06%. The authors note that a trained model does not transfer between datasets, because each has its own set of places.
+- **Takeaway for practice:** A purpose-built model on top of a small LLM beat task-specific baselines on four check-in datasets, but top-1 accuracy remained low (11.87% on Gowalla) and a trained model does not carry over to another dataset. It is of limited direct use for agency modeling and mainly shows that the approach can work with little training data.
 - **Tags:** `Method: LLM` `Topic: Mobility prediction` `Topic: Visiting intentions`
 - **Synthesis notes:** *None yet*
 
