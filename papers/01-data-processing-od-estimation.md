@@ -43,3 +43,41 @@
 • Scales Affordably for Agencies: Filters out routine home and work trips with lightweight rules first, reserving expensive LLM processing strictly for complex discretionary stops—making regional deployment computationally and financially viable.
 - **Tags:** `Method: LLM` `Data: Trajectory data` `Topic: Activity inference`
 - **Synthesis notes:** *None yet*
+
+### GPS-Based Mode Inference
+
+#### [Inferring transportation modes from GPS trajectories using a convolutional neural network](https://doi.org/10.1016/j.trc.2017.11.021) (Dabiri & Heaslip, 2018)
+- **Status:** Published + preprint ([arXiv](https://arxiv.org/abs/1804.02386))
+- **Citation:** Dabiri, S., & Heaslip, K. (2018). Inferring transportation modes from GPS trajectories using a convolutional neural network. *Transportation Research Part C: Emerging Technologies*, *86*, 360–371.
+- **Approach:** Classifies each segment of a labeled GPS trajectory as walk, bike, bus, driving (car and taxi), or train (all rail), using only raw GPS points (latitude, longitude, timestamp) and no hand-crafted features:
+1. Each user's GPS track is split into trips at gaps of more than 20 minutes, then into single-mode segments of 200 points (the median trip length, about 10 minutes at the 1–5 s logging rate). Shorter segments are zero-padded.
+2. Every point gets four motion features: speed, acceleration, jerk, and bearing rate (change in heading). These are stacked as four channels of a 1 × 200 × 4 input, like the color channels of an image.
+3. Cleaning removes points with out-of-order timestamps or unrealistic speeds or accelerations for the labeled mode, drops segments with fewer than 10 points, and smooths the series with a Savitzky-Golay filter.
+4. Nine CNN layouts were compared. The best (model G: six convolutional layers with max-pooling, dropout, and two fully connected layers) was tuned for dropout and epochs, then bagged into an ensemble of seven CNNs trained on bootstrap samples.
+- **Evidence:** Tested on the Microsoft GeoLife data (69 users in Beijing, 32,444 segments), with a random 80/20 split of segments:
+• The best single CNN reached 82.3% test accuracy and the seven-CNN ensemble 84.8%. Training the single model took about 25 minutes on a laptop CPU.
+• Using the same segments and the standard hand-crafted features from Zheng et al. (2008), the CNN ensemble beat random forest (78.1%), decision tree (75.2%), SVM (65.4%), KNN (63.5%), and an MLP (59.4%). Even the simplest two-layer CNN (75.6%) beat all but random forest.
+• Accuracy by mode tracked sample size. Recall was 95.7% for walk and 85.3% for train, but only 67.4% for driving (the smallest class), which was most often confused with bus.
+• The ensemble also beat the best published results on GeoLife: 76.2% (Zheng et al.), 67.9% (Endo et al.), and 74.1% (Wang et al.).
+- **Takeaway for practice:** A useful starting design for labeling mode on GPS-assisted travel surveys or app data where only point locations are logged: compute speed, acceleration, jerk, and bearing rate per point and let a small CNN learn from them. Caveats: segments were split randomly rather than by person, so the reported accuracy probably overstates performance on new users and devices; the input assumes dense (1–5 s) logging and segments already split by mode; car and bus are the hardest pair to separate. It infers the mode of a trip already made, so it can supply or check survey data but cannot replace a mode-choice model for forecasting.
+- **Tags:** `Method: CNN` `Data: GeoLife GPS` `Region: China` `Topic: Mode inference`
+- **Synthesis notes:** *None yet*
+
+### Natural Language Processing of Survey Responses
+
+#### [Open vs closed-ended questions in attitudinal surveys – Comparing, combining, and interpreting using natural language processing](https://doi.org/10.1016/j.trc.2022.103589) (Baburajan et al., 2022)
+- **Status:** Published + preprint ([arXiv](https://arxiv.org/abs/2205.01317))
+- **Citation:** Baburajan, V., de Abreu e Silva, J., & Pereira, F. C. (2022). Open vs closed-ended questions in attitudinal surveys – Comparing, combining, and interpreting using natural language processing. *Transportation Research Part C: Emerging Technologies*, *137*, Article 103589.
+- **Approach:** Tests whether attitudes collected as free text can stand in for Likert-scale attitudes in a choice model, and builds a model that links the two so respondents can answer in whichever format they prefer:
+1. *Survey design:* A U.S. online survey (Cint panel, January–March 2020) randomly gave respondents one of three versions measuring perceived ease of use and perceived usefulness of autonomous vehicles (AVs): Likert only (Ver_LK), Likert preceded by two open-ended questions (Ver_LKOE), or open-ended only (Ver_OE). All versions ended with the same stated preference choice for commuting: regular car, private AV, or shared AV.
+2. *Text to attitudes:* Open-ended answers were spell-corrected, negations were joined (for example "no_trust"), and the text was lemmatized, stemmed, and stripped of stopwords. Latent Dirichlet allocation (LDA) then extracted 4 topics for ease of use and 7 for usefulness. Each respondent's topic proportions serve as their attitude indicators.
+3. *Choice model:* A probabilistic graphical model (similar to a Bayesian hybrid choice model) links the attitude indicators to latent attitudes and a multinomial logit of the commute choice. It was estimated with stochastic variational inference in Pyro, both separately for each version and as one combined model that shares a single latent attitude across all three versions.
+4. *Translating between formats:* With the combined model estimated, Gibbs sampling predicts the Likert answers a respondent who wrote free text would likely have given, or the topic mix a Likert respondent would likely have written.
+- **Evidence:** 3,002 complete responses (about 1,000 per version), with 80/20 random train/test splits:
+• The topics matched most Likert statements, one-to-one for ease of use. They also surfaced themes the Likert items missed: the need for human control, mobility for people with disabilities, congestion, the environment, and travel time.
+• Attitudes from free text predicted choices worse than Likert attitudes. Test accuracy was 0.47 for open-ended only, versus 0.55 for Likert only and 0.56 for Likert preceded by open-ended questions.
+• Asking the open-ended questions before the Likert items gave the best test-set fit (F1 0.53, versus 0.45 for the other two versions). It also shifted stated choices: 50% chose the regular car in Ver_LK, against about 40% in the other two versions.
+• The combined model fit about as well as the separately estimated models. Test accuracy and F1 were within 0.02 of each other for every version.
+- **Takeaway for practice:** For attitudinal questions in travel surveys, the authors' results favor keeping Likert items but placing a short open-ended question before them, which improved fit and costs little. Topic modeling is a fast, consistent alternative to hand-coding free text and can reveal attitudes the questionnaire designer did not anticipate, but text cleaning takes expert judgment and topic-based attitudes predicted choices less well. The combined model is a route to using voice or free-text responses in an existing Likert-based model. Caveats: the evidence is one stated preference experiment about AVs, the choice is hypothetical, and goodness-of-fit ignores the LDA's own parameters.
+- **Tags:** `Method: NLP` `Method: Topic modeling` `Method: Hybrid choice model` `Data: Stated preference survey` `Region: US` `Topic: Survey processing` `Topic: AVs`
+- **Synthesis notes:** *None yet*
