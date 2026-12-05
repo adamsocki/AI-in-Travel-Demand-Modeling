@@ -11,7 +11,7 @@
 #### [DynaOD: Dynamic Origin-Destination Flow Generation with Discrete-to-Continuous Temporal Semantic Modeling](https://doi.org/10.24963/ijcai.2026/362) (Zhao et al., 2026)
 - **Status:** Published
 - **Citation:** Zhao, J., Dai, X., Feng, J., Wang, H., & Li, Y. (2026). DynaOD: Dynamic origin-destination flow generation with discrete-to-continuous temporal semantic modeling. In *Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence* (pp. 3259–3267). International Joint Conferences on Artificial Intelligence Organization.
-- **Approach:** Generates daily tract-level OD matrices from region attributes (POI mix, demographics) and a temporal context (weekday, holiday), with no historical OD or real-time traffic input. A frozen, pretrained static OD generator is made time-varying by modulating its region inputs:
+- **Approach:** DynaOD generates daily tract-level OD matrices from region attributes (POI mix, demographics) and a temporal context (weekday, holiday), with no historical OD or real-time traffic input. A frozen, pretrained static OD generator is made time-varying by modulating its region inputs:
 1. An LLM infers discrete directional controls (increase, stable, or decrease) for each POI and demographic feature, given the region and date.
 2. ShapeNet converts those controls into continuous day-to-day feature changes.
 3. The modulated features go into the frozen generator (WeDAN by default; NetGAN also tested) to produce that day's OD flows.
@@ -49,7 +49,7 @@
 #### [Inferring transportation modes from GPS trajectories using a convolutional neural network](https://doi.org/10.1016/j.trc.2017.11.021) (Dabiri & Heaslip, 2018)
 - **Status:** Published + preprint ([arXiv](https://arxiv.org/abs/1804.02386))
 - **Citation:** Dabiri, S., & Heaslip, K. (2018). Inferring transportation modes from GPS trajectories using a convolutional neural network. *Transportation Research Part C: Emerging Technologies*, *86*, 360–371.
-- **Approach:** Classifies each segment of a labeled GPS trajectory as walk, bike, bus, driving (car and taxi), or train (all rail), using only raw GPS points (latitude, longitude, timestamp) and no hand-crafted features:
+- **Approach:** The authors trained a convolutional neural network (CNN) to classify each segment of a labeled GPS trajectory as walk, bike, bus, driving (car and taxi), or train (all rail), using only raw GPS points (latitude, longitude, timestamp) and no hand-crafted features:
 1. Each user's GPS track is split into trips at gaps of more than 20 minutes, then into single-mode segments of 200 points (the median trip length, about 10 minutes at the 1–5 s logging rate). Shorter segments are zero-padded.
 2. Every point gets four motion features: speed, acceleration, jerk, and bearing rate (change in heading). These are stacked as four channels of a 1 × 200 × 4 input, like the color channels of an image.
 3. Cleaning removes points with out-of-order timestamps or unrealistic speeds or accelerations for the labeled mode, drops segments with fewer than 10 points, and smooths the series with a Savitzky-Golay filter.
@@ -68,7 +68,7 @@
 #### [Open vs closed-ended questions in attitudinal surveys – Comparing, combining, and interpreting using natural language processing](https://doi.org/10.1016/j.trc.2022.103589) (Baburajan et al., 2022)
 - **Status:** Published + preprint ([arXiv](https://arxiv.org/abs/2205.01317))
 - **Citation:** Baburajan, V., de Abreu e Silva, J., & Pereira, F. C. (2022). Open vs closed-ended questions in attitudinal surveys – Comparing, combining, and interpreting using natural language processing. *Transportation Research Part C: Emerging Technologies*, *137*, Article 103589.
-- **Approach:** Tests whether attitudes collected as free text can stand in for Likert-scale attitudes in a choice model, and builds a model that links the two so respondents can answer in whichever format they prefer:
+- **Approach:** The authors tested whether attitudes collected as free text can stand in for Likert-scale attitudes in a choice model, and built a model that links the two so respondents can answer in whichever format they prefer:
 1. *Survey design:* A U.S. online survey (Cint panel, January–March 2020) randomly gave respondents one of three versions measuring perceived ease of use and perceived usefulness of autonomous vehicles (AVs): Likert only (Ver_LK), Likert preceded by two open-ended questions (Ver_LKOE), or open-ended only (Ver_OE). All versions ended with the same stated preference choice for commuting: regular car, private AV, or shared AV.
 2. *Text to attitudes:* Open-ended answers were spell-corrected, negations were joined (for example "no_trust"), and the text was lemmatized, stemmed, and stripped of stopwords. Latent Dirichlet allocation (LDA) then extracted 4 topics for ease of use and 7 for usefulness. Each respondent's topic proportions serve as their attitude indicators.
 3. *Choice model:* A probabilistic graphical model (similar to a Bayesian hybrid choice model) links the attitude indicators to latent attitudes and a multinomial logit of the commute choice. It was estimated with stochastic variational inference in Pyro, both separately for each version and as one combined model that shares a single latent attitude across all three versions.
