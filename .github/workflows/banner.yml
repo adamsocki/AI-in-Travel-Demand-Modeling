@@ -1,0 +1,36 @@
+# Rebuilds assets/banner-index.svg and the papers badge in README.md
+# whenever paper files change on main. See scripts/make_banner.py.
+name: Rebuild banner
+
+on:
+  push:
+    branches: [main]
+    paths: ['papers/**', 'scripts/make_banner.py']
+  workflow_dispatch:        # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write           # lets the job push its commit
+
+jobs:
+  banner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Rebuild banner
+        run: python scripts/make_banner.py
+
+      - name: Update papers badge
+        run: |
+          n=$(cat papers/0[1-8]-*.md | grep -c '^#### ')
+          sed -i -E "s#badge/papers-[0-9]+-#badge/papers-$n-#" README.md
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add assets/banner-index.svg README.md
+          git diff --cached --quiet || { git commit -m "Rebuild banner"; git push; }
